@@ -1,2 +1,42 @@
-# turnos-ami-app
-Aplicación de turnos de trabajo para el colectivo AMI
+# Turnos AMI
+
+App para llevar el control de los turnos de trabajo del colectivo AMI (conductores/as-perceptores/as de Zaragoza y Huesca).
+
+- Calendario con días de trabajo, descanso, festivo, vacaciones, baja y permiso.
+- Se rellena sola con el cuadrante de tu grupo al poner tu número de conductor/a.
+- Importa los partes de trabajo en PDF (también desde Gmail con «Compartir › Turnos AMI»).
+- Calcula una nómina estimada según el convenio de transporte de viajeros: horas extra, festivos, nocturnidad, pluses, dietas, bajas y retenciones.
+- Control de jornada: avisos de semanas de más de 48 h y de descansos cortos.
+
+Tus datos se guardan **solo en tu móvil**. Nadie más los ve.
+
+## Usarla sin instalar (versión web, también iPhone)
+
+**👉 [colectivoami.github.io/turnos-ami-app](https://colectivoami.github.io/turnos-ami-app/)**
+
+Funciona en cualquier móvil u ordenador. En el móvil puedes añadirla a la pantalla de inicio desde el menú del navegador («Añadir a pantalla de inicio»; en iPhone, desde Safari › Compartir).
+
+Los datos de la versión web y los de la app de Android no se comparten. Para pasar de una a otra, usa **Ajustes › Copia de seguridad**.
+
+## Instalar la app de Android
+
+1. Entra en **[la última versión](https://github.com/colectivoami/turnos-ami-app/releases/latest)** y descarga el archivo `TurnosAMI-x.x.x.apk`.
+2. Ábrelo desde las notificaciones o desde la carpeta Descargas.
+3. Si Android lo pide, permite **«Instalar apps desconocidas»** para el navegador o para «Archivos». Es normal: la app no está en Google Play.
+4. Pulsa **Instalar**.
+
+Necesita Android 8 o superior.
+
+## Actualizar
+
+Cuando haya una versión nueva, la app te avisa al abrirla. Pulsa **Actualizar** y se instala encima: **no pierdes tus datos**.
+
+Aun así, haz de vez en cuando una copia en **Ajustes › Copia de seguridad**, sobre todo antes de cambiar de móvil.
+
+## Dudas y errores
+
+En el grupo de Telegram de Turnos AMI.
+
+## Aviso
+
+Los importes son una **estimación**. No sustituyen a la nómina oficial de la empresa.
