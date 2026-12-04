@@ -804,15 +804,16 @@ function wzClick(e){const t=e.target.closest('[data-wz]');if(!t)return;const a=t
   save();wzShow()}
 function wzEnd(){S.setup=1;save();wz=null;const d=$('#wzov');if(d)d.remove();month=TODAY.slice(0,7);if(cur()!=='calendario')location.hash='#calendario';else render()}
 window.turnosBack=()=>{if($('#wzov')){if(wz&&wz.st>1){wz.st--;wzShow()}return true}if($('#mask')){closeM();return true}const h=location.hash.slice(1);if(h.includes('/')){location.replace('#'+h.split('/')[0]);return true}if(cur()!=='calendario'){location.replace('#calendario');return true}return false};
-render();wzInit();
+render();
+try{wzInit()}catch(e){}
 /* ---------- activación con Telegram ---------- */
 const ACT={bot:'AMI_apps_bot',api:'https://script.google.com/macros/s/AKfycbzB20vvjOiImBCBPg2FfgwrCK8dxMzajvZKU_FNzKSXU7jSDXsYeM0gOMmuDIJwBnLHVw/exec'}; // usuario del bot y URL /exec de Apps Script; vacíos = sin activación
-const WEBV='1.10.7',AK='turnosami.act';
+const WEBV='1.10.8',AK='turnosami.act';
 const actGet=()=>{try{return JSON.parse(localStorage.getItem(AK))||{}}catch(e){return{}}},actSet=o=>{try{localStorage.setItem(AK,JSON.stringify(o))}catch(e){}};
 function actId(){const a=actGet();if(!a.id){const r=crypto.getRandomValues(new Uint8Array(12));a.id=Array.from(r,b=>b.toString(36).padStart(2,'0')).join('');actSet(a)}return a.id}
 const actPlat=()=>window.AndroidBridge?'android':/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':'web';
 const actVer=()=>{try{return window.AndroidBridge&&AndroidBridge.version?AndroidBridge.version():WEBV}catch(e){return WEBV}};
-function actAsk(a){return fetch(ACT.api+'?'+new URLSearchParams({a,id:actId(),p:actPlat(),v:actVer(),c:S.conv||'zgz'}),{cache:'no-store'}).then(r=>r.json())}
+function actAsk(a){const u=ACT.api+'?'+new URLSearchParams({a,id:actId(),p:actPlat(),v:actVer(),c:S.conv||'zgz'});if(window.AndroidBridge&&AndroidBridge.httpGet&&typeof httpGet==='function')return httpGet(u).then(r=>{if(!r.ok)throw new Error(r.err||'HTTP '+r.status);return JSON.parse(r.body)});return fetch(u,{cache:'no-store'}).then(r=>r.json())}
 let actT=null;
 function actShow(){if(document.getElementById('actov'))return;const d=document.createElement('div');d.id='actov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
   d.innerHTML=`<div class="actbox"><h2>Activa Turnos AMI</h2><p>La app es para quienes están en el grupo de Telegram de Turnos AMI, donde compartimos ideas, dudas y errores para mejorarla.</p>
