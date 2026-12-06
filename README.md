@@ -33,6 +33,11 @@ Cuando haya una versión nueva, la app te avisa al abrirla. Pulsa **Actualizar**
 
 Aun así, haz de vez en cuando una copia en **Ajustes › Copia de seguridad**, sobre todo antes de cambiar de móvil.
 
+## Manuales
+
+- 📲 **[Guía de instalación (PDF)](https://colectivoami.github.io/turnos-ami-app/Instalar-Turnos-AMI.pdf)**: descargar e instalar la app en Android de forma segura, y añadirla en iPhone.
+- 📖 **[Manual de uso (PDF)](https://colectivoami.github.io/turnos-ami-app/Manual-Turnos-AMI.pdf)**: configuración inicial, calendario, partes, dietas, nóminas, widget y copia de seguridad.
+
 ## Dudas y errores
 
 Pregúntale al bot de ayuda: **[t.me/AMI_apps_bot](https://t.me/AMI_apps_bot)** (elige un tema o escribe tu pregunta). Si no sabe la respuesta, pregunta en el grupo de Telegram de Turnos AMI.
