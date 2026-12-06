@@ -35,7 +35,7 @@ Aun así, haz de vez en cuando una copia en **Ajustes › Copia de seguridad**, 
 
 ## Dudas y errores
 
-En el grupo de Telegram de Turnos AMI.
+Pregúntale al bot de ayuda: **[t.me/AMI_apps_bot](https://t.me/AMI_apps_bot)** (elige un tema o escribe tu pregunta). Si no sabe la respuesta, pregunta en el grupo de Telegram de Turnos AMI.
 
 ## Aviso
 

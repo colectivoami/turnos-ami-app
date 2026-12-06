@@ -521,7 +521,8 @@ function vHelp(){
   ['Vacaciones solicitadas y concedidas',`<ul><li>En <b>Ajustes › Mis semanas de vacaciones</b> elige el año y apunta las 5 semanas que solicitas (basta con tocar cualquier día de cada semana; cuenta de lunes a domingo).</li><li>Cuando te las asignen, si son las mismas, pulsa <b>«Me las han concedido iguales»</b>; si no, apunta las concedidas una a una.</li><li>Las concedidas se marcan solas en el calendario como vacaciones. Si cambias o quitas una semana, el calendario se corrige.</li></ul>`],
   ['Copia de seguridad y cambio de móvil',`<p>Tus datos se guardan <b>solo en este móvil</b>; nadie más los ve. Si borras los datos del navegador o de la app, se pierden.</p><ul><li>En <b>Ajustes › Copia de seguridad › Exportar</b> copias tus datos y los guardas donde quieras (una nota, un correo a ti mism@…).</li><li>Para recuperarlos en otro móvil, pulsa <b>Importar</b> y pega la copia.</li></ul><p>Hazlo de vez en cuando, sobre todo antes de cambiar de móvil. Si pasa un mes sin copia, la app te lo recuerda en el calendario.</p>`],
   ['Preguntas frecuentes',`<p><b>¿Por qué la nómina no coincide con la mía?</b> Es una estimación. Revisa que todos los días del periodo estén marcados y que los importes de Ajustes sean los tuyos. Si te falta algún concepto, coméntalo.</p><p><b>¿Qué pasa cuando cambie el convenio?</b> Cambia los importes en Ajustes; las fechas y horas que ya tienes no se tocan.</p><p><b>¿Puedo empezar de cero?</b> Sí: Ajustes › Empezar en blanco. Borra los días y el ciclo, pero mantiene tu nombre y los importes.</p>`]];
-  return `<div class="faq">${S2.map(([t,c],i)=>`<details${i===0?' open':''}><summary>${t}</summary><div class="in">${c}</div></details>`).join('')}</div><p class="note">Turnos AMI · cálculos según el convenio de transporte de viajeros de Zaragoza 2023–2026.</p>`;
+  const tgLink=`<a class="btn pri" href="https://t.me/AMI_apps_bot"${window.AndroidBridge?'':' target="_blank" rel="noopener"'} style="text-decoration:none;display:inline-grid;place-items:center">Preguntar al bot de Telegram</a>`;
+  return `<section class="card" style="border:2px solid #2f6fd6"><h3>¿Tienes una duda?</h3><p class="hint" style="margin:0 0 6px">Pregúntale al bot de Turnos AMI en Telegram: elige un tema o escribe tu pregunta con tus palabras. Si no sabe la respuesta, pregunta en el grupo de Turnos AMI.</p><div class="row" style="margin-top:4px">${tgLink}</div></section><div class="faq">${S2.map(([t,c],i)=>`<details${i===0?' open':''}><summary>${t}</summary><div class="in">${c}</div></details>`).join('')}</div><p class="note">Turnos AMI · cálculos según el convenio de transporte de viajeros de Zaragoza 2023–2026.</p>`;
 }
 const parsePat=t=>{t=t.trim().toUpperCase();if(!t)return[];return /[\s,;\-]/.test(t)?t.split(/[\s,;\-]+/).filter(Boolean):[...t]};
 function bindSet(){
@@ -814,7 +815,7 @@ render();
 try{wzInit()}catch(e){}
 /* ---------- activación con Telegram ---------- */
 const ACT={bot:'',api:''}; // apagada desde la 1.10.9; para encenderla: bot:'AMI_apps_bot', api: URL /exec // usuario del bot y URL /exec de Apps Script; vacíos = sin activación
-const WEBV='1.10.13',AK='turnosami.act';
+const WEBV='1.10.14',AK='turnosami.act';
 const actGet=()=>{try{return JSON.parse(localStorage.getItem(AK))||{}}catch(e){return{}}},actSet=o=>{try{localStorage.setItem(AK,JSON.stringify(o))}catch(e){}};
 function actId(){const a=actGet();if(!a.id){const r=crypto.getRandomValues(new Uint8Array(12));a.id=Array.from(r,b=>b.toString(36).padStart(2,'0')).join('');actSet(a)}return a.id}
 const actPlat=()=>window.AndroidBridge?'android':/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':'web';
