@@ -816,7 +816,7 @@ render();
 try{wzInit()}catch(e){}
 /* ---------- activación con Telegram ---------- */
 const ACT={bot:'',api:''}; // apagada desde la 1.10.9; para encenderla: bot:'AMI_apps_bot', api: URL /exec // usuario del bot y URL /exec de Apps Script; vacíos = sin activación
-const WEBV='1.10.16',AK='turnosami.act';
+const WEBV='1.10.17',AK='turnosami.act';
 const actGet=()=>{try{return JSON.parse(localStorage.getItem(AK))||{}}catch(e){return{}}},actSet=o=>{try{localStorage.setItem(AK,JSON.stringify(o))}catch(e){}};
 function actId(){const a=actGet();if(!a.id){const r=crypto.getRandomValues(new Uint8Array(12));a.id=Array.from(r,b=>b.toString(36).padStart(2,'0')).join('');actSet(a)}return a.id}
 const actPlat=()=>window.AndroidBridge?'android':/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':'web';
