@@ -153,6 +153,7 @@ html,body{overscroll-behavior-x:none}
 #busegg.quieto svg{animation:none}
 
 .top .tbtn[data-act=mtoday]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.pwbox{position:fixed;inset:0;z-index:9999;background:rgba(20,18,16,.55);display:flex;align-items:center;justify-content:center;padding:16px}.pwbox .card{width:100%;max-width:420px;margin:0}.pwbox input{width:100%;box-sizing:border-box}
 </style></head><body><div class="app" id="root"></div>
 <script type="text/plain" id="pj-wk">/**
  * @licstart The following is the entire license notice for the
@@ -735,13 +736,22 @@ function nomCmp(m){const R=(S.nom||{})[m];if(!R)return'';const N=nomina(m),pay=N
   if(R.irpfP!=null&&Math.abs(R.irpfP-(+S.ret.irpf||0))>0.004)o+=`<div class="row"><button class="btn" data-act="nomirpf" data-v="${R.irpfP}">Usar el IRPF de esta nómina (${n2(R.irpfP)} %)</button></div>`;
   return o}
 let nomMsg='',wantDay=null;
-async function readParte(file){const lib=await loadPdf();const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let items=[];
+/* PDF con contraseña (por ejemplo, las nóminas): se pide al importar y se recuerda solo mientras la app está abierta */
+var pdfPw='';
+function askPw(name,wrong){return new Promise(res=>{const d=document.createElement('div');d.className='pwbox';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML=`<form class="card"><h3>🔒 Este PDF tiene contraseña</h3><p class="hint">${esc(name)}</p>${wrong?'<p class="hint" style="color:var(--red,#c8371e);font-weight:700">Esa contraseña no es correcta. Prueba otra vez.</p>':''}<label>Contraseña<input type="password" autocomplete="off" autocapitalize="characters" required></label><p class="hint">Es la que te pide el PDF al abrirlo (en las nóminas, normalmente tu DNI). No se guarda: solo se usa mientras la app está abierta.</p><div class="row"><button type="button" class="btn" data-pw="no">Cancelar</button><button class="btn pri">Abrir</button></div></form>`;
+  document.body.appendChild(d);const i=d.querySelector('input');setTimeout(()=>i.focus(),50);
+  const fin=v=>{d.remove();res(v)};d.querySelector('[data-pw=no]').onclick=()=>fin(null);d.querySelector('form').onsubmit=e=>{e.preventDefault();fin(i.value)}})}
+async function openPdf(lib,buf,name){let pw=pdfPw||undefined,tries=0;
+  for(;;){try{const doc=await lib.getDocument({data:buf.slice(0),password:pw}).promise;if(pw)pdfPw=pw;return doc}
+    catch(e){if(!e||e.name!=='PasswordException')throw e;const p=await askPw(name,tries>0&&e.code===2);if(p==null)throw {pwCancel:1};pw=p;tries++}}}
+async function readParte(file){const lib=await loadPdf();const doc=await openPdf(lib,new Uint8Array(await file.arrayBuffer()),file.name);let items=[];
   for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);items=items.concat((await pg.getTextContent()).items)}const L=linesFromItems(items);return isNomina(L)?{nom:parseNomina(L)}:parseParte(L)}
 async function importPdfs(files){
   const say=t=>{pdfMsg=t;const el=$('#pdfmsg');if(el)el.textContent=t};
   say(files.length>1?'Leyendo '+files.length+' partes…':'Leyendo el parte…');
   const ok=[],bad=[],noms=[];
-  for(const f of files){try{const p=await readParte(f);if(p.nom){if(p.nom.err)bad.push(f.name+': '+p.nom.err);else noms.push(p.nom);continue}if(p.err)bad.push(f.name+': '+p.err);else ok.push(p)}catch(e){bad.push(f.name+': no se pudo abrir'+(pdfP||document.getElementById('pj-lib')?'':' (hace falta conexión la primera vez)'))}}
+  for(const f of files){try{const p=await readParte(f);if(p.nom){if(p.nom.err)bad.push(f.name+': '+p.nom.err);else noms.push(p.nom);continue}if(p.err)bad.push(f.name+': '+p.err);else ok.push(p)}catch(e){if(e&&e.pwCancel){bad.push(f.name+': tiene contraseña');continue}bad.push(f.name+': no se pudo abrir'+(pdfP||document.getElementById('pj-lib')?'':' (hace falta conexión la primera vez)'))}}
   if(noms.length){S.nom=S.nom||{};S.real=S.real||{};for(const r of noms){S.nom[r.m]=r;S.real[r.m]={b:r.dev,n:r.liq}}save();nomMsg='Nómina importada: '+noms.map(r=>cap(fmt(r.m+'-01',{month:'long',year:'numeric'}))).join(', ')+'.'+(bad.length?' No se pudieron leer: '+bad.join(' · '):'');
     if(!ok.length){say('');month=noms[noms.length-1].m;if(location.hash!=='#resumen')location.hash='#resumen';else render();return}}
   if(!ok.length&&!noms.length&&location.hash==='#resumen'){nomMsg='No se pudieron leer: '+bad.join(' · ');render();return}
@@ -865,7 +875,7 @@ render();
 try{wzInit()}catch(e){}
 /* ---------- activación con Telegram ---------- */
 const ACT={bot:'',api:''}; // apagada desde la 1.10.9; para encenderla: bot:'AMI_apps_bot', api: URL /exec // usuario del bot y URL /exec de Apps Script; vacíos = sin activación
-const WEBV='1.10.23',AK='turnosami.act';
+const WEBV='1.10.24',AK='turnosami.act';
 const actGet=()=>{try{return JSON.parse(localStorage.getItem(AK))||{}}catch(e){return{}}},actSet=o=>{try{localStorage.setItem(AK,JSON.stringify(o))}catch(e){}};
 function actId(){const a=actGet();if(!a.id){const r=crypto.getRandomValues(new Uint8Array(12));a.id=Array.from(r,b=>b.toString(36).padStart(2,'0')).join('');actSet(a)}return a.id}
 const actPlat=()=>window.AndroidBridge?'android':/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':'web';
