@@ -38,6 +38,7 @@ Aun así, haz de vez en cuando una copia en **Ajustes › Copia de seguridad**, 
 - 📲 **[Guía de instalación (PDF)](https://colectivoami.github.io/turnos-ami-app/Instalar-Turnos-AMI.pdf)**: descargar e instalar la app en Android de forma segura, y añadirla en iPhone.
 - 📖 **[Manual de uso (PDF)](https://colectivoami.github.io/turnos-ami-app/Manual-Turnos-AMI.pdf)**: configuración inicial, calendario, partes, dietas, nóminas, widget y copia de seguridad.
 - 📥 **[Descargar partes y nóminas del correo (PDF)](https://colectivoami.github.io/turnos-ami-app/Descargar-Partes-Nominas.pdf)**: cómo poner el script que guarda en Google Drive (o en un ZIP) los partes, descansos y nóminas que te llegan al Gmail, y cómo usarlo.
+- 🧩 **Scripts del correo** (para pegar en script.google.com, como explica la guía): **[DescargarPartesNominas.gs](https://colectivoami.github.io/turnos-ami-app/DescargarPartesNominas.gs)** (opción A, sencilla) y **[TraerDelCorreo-TurnosAMI.gs](https://colectivoami.github.io/turnos-ami-app/TraerDelCorreo-TurnosAMI.gs)** (opción B, para «Traer del correo» desde la app).
 
 ## Dudas y errores
 
