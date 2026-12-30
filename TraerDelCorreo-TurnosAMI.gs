@@ -100,15 +100,22 @@ function procesar_(op) {
     const zip = carpeta.createFile(Utilities.zip(lista.map(x => x.blob), nombre));
     return { total: lista.length, cuenta, url: zip.getDownloadUrl(), nombre };
   }
-  let nuevos = 0, repetidos = 0;
-  const usadas = {};
+  let nuevos = 0, repetidos = 0, cambiados = 0;
+  const usadas = {}, huella = b => Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, b.getBytes()));
   lista.forEach(x => {
     const carpeta = carpeta_(CONFIG.CARPETAS[x.tipo]);
     usadas[carpeta.getName()] = carpeta.getUrl();
-    if (carpeta.getFilesByName(x.nombre).hasNext()) { repetidos++; return; }
+    const viejos = carpeta.getFilesByName(x.nombre);
+    if (viejos.hasNext()) {
+      // ya estaba: si la empresa lo ha corregido (correo «REVISION PARTES DE TRABAJO»), se cambia por el nuevo
+      const v = viejos.next();
+      if (huella(v.getBlob()) === huella(x.blob)) { repetidos++; return; }
+      v.setTrashed(true); while (viejos.hasNext()) viejos.next().setTrashed(true);
+      carpeta.createFile(x.blob); cambiados++; return;
+    }
     carpeta.createFile(x.blob); nuevos++;
   });
-  return { total: lista.length, cuenta, nuevos, repetidos, carpetas: usadas };
+  return { total: lista.length, cuenta, nuevos, repetidos, cambiados, carpetas: usadas };
 }
 
 /** Descarga diaria automática: activar / desactivar / estado (también desde la pantalla). */
@@ -125,7 +132,7 @@ function descargarRecientes() {
   try {
     const d = new Date(); d.setDate(d.getDate() - 3);
     const r = procesar_({ desde: Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd'), tipos: Object.keys(CONFIG.TIPOS), accion: 'drive' });
-    Logger.log('Descarga diaria: %s nuevos, %s repetidos.', r.nuevos || 0, r.repetidos || 0);
+    Logger.log('Descarga diaria: %s nuevos, %s corregidos, %s repetidos.', r.nuevos || 0, r.cambiados || 0, r.repetidos || 0);
   } catch (e) {
     // si falla, te llega un correo a ti mismo para que te enteres
     try {
@@ -301,7 +308,7 @@ function ir(accion){const tipos=['trabajo','descanso','nomina'].filter(t=>$('#t_
    if(accion==='contar')return msg('Hay <b>'+r.total+'</b> PDF: '+det+'.');
    if(accion==='zip')return msg('ZIP listo con <b>'+r.total+'</b> PDF ('+det+'). <a href="'+r.url+'">Descargar '+r.nombre+'</a>');
    const ls=Object.keys(r.carpetas||{}).map(n=>'<a href="'+r.carpetas[n]+'" target="_blank">Abrir «'+n+'»</a>').join(' · ');
-   msg('Guardados <b>'+r.nuevos+'</b> nuevos'+(r.repetidos?' ('+r.repetidos+' ya estaban)':'')+': '+det+'. '+ls)})
+   msg('Guardados <b>'+r.nuevos+'</b> nuevos'+(r.cambiados?', <b>'+r.cambiados+'</b> corregidos (se cambió el que había)':'')+(r.repetidos?' ('+r.repetidos+' ya estaban)':'')+': '+det+'. '+ls)})
  .withFailureHandler(e=>{fin();msg(e.message||String(e),1)})
  .procesar({pw:pw(),desde:$('#desde').value,hasta:$('#hasta').value,tipos,accion})}
 function fin(){document.querySelectorAll('main .btn').forEach(b=>b.disabled=false)}
